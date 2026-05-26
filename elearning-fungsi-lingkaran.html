@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning Matematika XI – Fungsi Lingkaran</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #FAF7F2;
+      --white:     #FFFFFF;
+      --primary:   #A7BED3;
+      --secondary: #D6E6F2;
+      --accent:    #7AA8C8;
+      --accent-2:  #F49AC1;
+      --text:      #4A5568;
+      --text-dark: #2D3748;
+      --shadow:    0 4px 24px rgba(167,190,211,.22);
+      --radius:    16px;
+      --surface:   #FFFFFF;
+      --surface-soft: #f7f9fc;
+      --border:    rgba(122,168,200,.18);
+      --nav-highlight: rgba(122,168,200,.12);
+      --loader-bg: linear-gradient(135deg, rgba(214,230,242,.95) 0%, rgba(250,247,242,1) 100%);
+      --loader-spot-1: rgba(122,168,200,.18);
+      --loader-spot-2: rgba(244,154,193,.18);
+      --loader-text: var(--text-dark);
+      --loader-card-bg: rgba(255,255,255,.94);
+      --loader-card-border: rgba(122,168,200,.22);
+      --loader-ring: rgba(122,168,200,.88);
+      --loader-dot: rgba(122,168,200,.9);
+      --loader-shimmer: rgba(255,255,255,.35);
+    }
+    .theme-dark {
+      --bg:        #0d111a;
+      --surface:   #121b26;
+      --surface-soft: #17212f;
+      --text:      #f7fbff;
+      --text-dark: #ffffff;
+      --primary:   #58a6ff;
+      --secondary: #1f6feb;
+      --accent:    #7ee787;
+      --accent-2:  #ff7eb6;
+      --shadow:    0 10px 40px rgba(0,0,0,.35);
+      --border:    rgba(255,255,255,.24);
+      --nav-highlight: rgba(93,156,255,.22);
+      --loader-bg: linear-gradient(135deg, #08101e 0%, #121b26 100%);
+      --loader-spot-1: rgba(94,168,255,.28);
+      --loader-spot-2: rgba(125,255,193,.18);
+      --loader-text: rgba(247,251,255,.92);
+      --loader-card-bg: rgba(255,255,255,.05);
+      --loader-card-border: rgba(255,255,255,.14);
+      --loader-ring: rgba(255,255,255,.55);
+      --loader-dot: rgba(255,255,255,.9);
+      --loader-shimmer: rgba(255,255,255,.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; color: var(--text-dark); }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 99px; }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      background: var(--white);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      transition: box-shadow .3s;
+    }
+    #navbar.scrolled { box-shadow: 0 2px 20px rgba(167,190,211,.3); }
+
+    .nav-brand {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-brand span { font-size: 1.4rem; }
+
+    .nav-links { display: flex; gap: 8px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: .88rem; font-weight: 500;
+      color: var(--text);
+      padding: 6px 18px 6px 26px;
+      border-radius: 8px;
+      position: relative;
+      transition: color .25s, background .25s;
+    }
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 50%;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: transparent;
+      transform: translateY(-50%);
+      transition: background .25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 2px; left: 14px; right: 14px;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .28s ease;
+      border-radius: 99px;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background: var(--nav-highlight);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+    .nav-links a.active::before {
+      background: var(--accent);
+    }
+
+    .theme-toggle {
+      border: none;
+      background: rgba(122,168,200,.12);
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .25s, background .25s, color .25s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); background: rgba(122,168,200,.18); }
+
+    body { transition: background .35s ease, color .35s ease; }
+    body.theme-dark { background: var(--bg); color: var(--text); }
+    #navbar { background: var(--surface); color: var(--text); }
+    .theme-dark #navbar { background: var(--surface); }
+    .page-loader {
+      position: fixed; inset: 0;
+      background: radial-gradient(circle at 20% 20%, var(--loader-spot-1), transparent 18%),
+                  radial-gradient(circle at 80% 18%, var(--loader-spot-2), transparent 20%),
+                  var(--loader-bg);
+      color: var(--loader-text);
+      display: grid;
+      place-items: center;
+      z-index: 9999;
+      text-align: center;
+      padding: 24px;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    .page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-card {
+      max-width: 380px;
+      padding: 30px 24px;
+      background: var(--loader-card-bg);
+      border: 1px solid var(--loader-card-border);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px);
+      animation: fadeUp .9s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+    .loader-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 0%, var(--loader-shimmer) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: shimmer 2.2s infinite;
+    }
+    .loader-card::after {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.08);
+      top: -70px; right: -70px;
+      opacity: .6;
+      animation: float 6s ease-in-out infinite alternate;
+    }
+    .loader-dots {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 18px;
+    }
+    .loader-dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--loader-dot);
+      opacity: .8;
+      animation: blink 1.4s infinite ease-in-out;
+    }
+    .loader-dots span:nth-child(2) { animation-delay: .2s; }
+    .loader-dots span:nth-child(3) { animation-delay: .4s; }
+    .loader-ring {
+      width: 90px; height: 90px;
+      margin: 0 auto 10px;
+      position: relative;
+    }
+    .loader-ring::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 3px dashed var(--loader-ring);
+      animation: spin 1.6s linear infinite;
+    }
+    .loader-ring::before {
+      content: '';
+      position: absolute; top: 8px; left: 50%;
+      width: 16px; height: 16px;
+      background: var(--accent-2);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 18px rgba(255,121,198,.35);
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+    .loader-ring::after {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.12);
+    }
+    .loader-title { font-size: 1.45rem; margin-bottom: 8px; font-weight: 800; letter-spacing: .02em; }
+    .loader-sub { color: var(--loader-text); opacity: .88; margin-bottom: 18px; line-height: 1.5; }
+    .loader-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      margin: 0 auto 18px;
+      font-size: 1.5rem;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    .kesimpulan-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(122,168,200,.2);
+      cursor: pointer;
+      transition: background .25s, transform .25s;
+    }
+    .theme-dark .kesimpulan-toggle { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); }
+    .kesimpulan-toggle:hover { transform: translateY(-1px); background: rgba(255,255,255,.9); }
+    .kesimpulan-content {
+      margin-top: 18px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height .35s ease, opacity .35s ease;
+    }
+    .kesimpulan-content.open {
+      max-height: 360px;
+      opacity: 1;
+    }
+    .kesimpulan-content p { line-height: 1.8; font-size: .97rem; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--text-dark); border-radius: 99px;
+      transition: all .3s;
+    }
+
+    /* ===== HERO ===== */
+    #beranda {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--bg) 60%);
+      position: relative; overflow: hidden;
+    }
+
+    /* decorative circles */
+    #beranda::before, #beranda::after {
+      content: '';
+      position: absolute; border-radius: 50%;
+      opacity: .12; pointer-events: none;
+    }
+    #beranda::before {
+      width: 520px; height: 520px;
+      border: 40px solid var(--primary);
+      top: -140px; right: -140px;
+      animation: spinSlow 24s linear infinite;
+    }
+    #beranda::after {
+      width: 300px; height: 300px;
+      border: 30px solid var(--accent);
+      bottom: -80px; left: -80px;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      padding: 60px 5%;
+      text-align: center;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      animation: fadeUp .9s .2s ease both;
+    }
+    .hero-title .highlight {
+      color: var(--accent);
+      position: relative;
+      animation: glow 3.5s ease-in-out infinite;
+    }
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute; bottom: 2px; left: 0; width: 100%; height: 6px;
+      background: var(--secondary); z-index: -1; border-radius: 4px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--text);
+      max-width: 560px; margin: 0 auto 32px;
+      line-height: 1.7;
+      animation: fadeUp .9s .3s ease both;
+    }
+
+    /* decorative circle illustration */
+    .hero-circle-wrap {
+      margin-top: 48px;
+      display: flex; justify-content: center;
+      animation: fadeUp .9s .55s ease both, float 8s ease-in-out infinite alternate;
+    }
+    .hero-circle-svg {
+      width: 180px; height: 180px;
+      animation: spin 28s linear infinite;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--accent);
+      font-family: 'Poppins', sans-serif;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em;
+      padding: 6px 18px; border-radius: 99px;
+      margin-bottom: 20px;
+      animation: fadeUp .9s .1s ease both, pulse 8s ease-in-out infinite 2s;
+    }
+
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      padding: 14px 36px; border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(122,168,200,.4);
+      transition: transform .22s, box-shadow .22s, background .22s;
+      position: relative; overflow: hidden;
+      animation: fadeUp .9s .4s ease both;
+    }
+    .hero-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,.24), transparent 40%);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .hero-btn:hover::after { opacity: 1; }
+
+    .footer-author {
+      font-size: .82rem;
+      color: #a0aec0;
+      margin-top: 8px;
+      letter-spacing: .02em;
+      text-transform: capitalize;
+    }
+    .footer-social {
+      margin-top: 10px;
+    }
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e0;
+      text-decoration: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      transition: transform .25s, border-color .25s, background .25s, color .25s;
+      margin-right: 10px;
+    }
+    .footer-social a:last-child { margin-right: 0; }
+    .footer-social a:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.32);
+      background: rgba(255,255,255,.08);
+      color: #ffffff;
+    }
+    .footer-social a svg,
+    .footer-social a img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      image-rendering: auto;
+    }
+    .theme-dark footer {
+      background: #121b26;
+    }
+    .theme-dark footer p,
+    .theme-dark .footer-copy,
+    .theme-dark .footer-author {
+      color: #d7e3f1;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 80px 5%; }
+    .section-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700; margin-bottom: 14px;
+    }
+    .section-divider {
+      width: 52px; height: 4px;
+      background: var(--primary); border-radius: 99px;
+      margin-bottom: 36px;
+    }
+    .section-container { max-width: 960px; margin: 0 auto; }
+
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== MATERI ===== */
+    #materi { background: var(--surface); }
+
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(167,190,211,.18);
+      transition: transform .28s, box-shadow .28s;
+      color: var(--text);
+    }
+    .theme-dark .card {
+      background: var(--surface);
+      border-color: rgba(255,255,255,.08);
+      box-shadow: 0 10px 28px rgba(0,0,0,.24);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(167,190,211,.35); }
+    .card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--accent); }
+    .card p { font-size: .9rem; line-height: 1.7; }
+
+    .materi-detail { margin-top: 48px; }
+    .materi-detail h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .materi-detail h3::before {
+      content: '';
+      width: 5px; height: 20px;
+      background: var(--primary); border-radius: 99px;
+      display: inline-block;
+    }
+    .materi-detail p { line-height: 1.8; margin-bottom: 14px; }
+
+    .unsur-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+      margin-top: 12px;
+    }
+    .unsur-list li {
+      background: var(--white);
+      border-left: 4px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 0 10px 10px 0;
+      font-size: .92rem;
+      box-shadow: 0 2px 8px rgba(167,190,211,.12);
+      color: var(--text);
+    }
+    .theme-dark .unsur-list li {
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(0,0,0,.16);
+    }
+    .unsur-list li strong { color: var(--accent); }
+
+    /* ===== RUMUS ===== */
+    #rumus { background: var(--surface-soft); }
+
+    .rumus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .rumus-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+      transition: transform .28s;
+      color: var(--text);
+    }
+    .theme-dark .rumus-card {
+      background: var(--surface);
+      border-top-color: var(--primary);
+      box-shadow: 0 10px 28px rgba(0,0,0,.24);
+    }
+    .theme-dark .rumus-card h3 { color: var(--text); }
+    .theme-dark .formula-box {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.14);
+    }
+    .theme-dark .formula-box .formula { color: var(--primary); }
+    .theme-dark .keterangan li { border-bottom-color: rgba(255,255,255,.12); }
+    .rumus-card:hover { transform: translateY(-5px); }
+    .rumus-card h3 { font-size: 1rem; margin-bottom: 18px; color: var(--text); font-weight: 700; }
+
+    .formula-box {
+      background: linear-gradient(145deg, rgba(167,190,211,.25) 0%, rgba(255,255,255,.95) 100%);
+      border: 1px solid rgba(122,168,200,.28);
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+    }
+    .formula-box .formula {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.32rem; font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: .04em;
+    }
+
+    .keterangan { list-style: none; margin-bottom: 14px; }
+    .keterangan li {
+      font-size: .97rem; padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; gap: 8px;
+      color: var(--text);
+    }
+    .keterangan li::before { content: '→'; color: var(--primary); font-weight: 700; }
+
+    .contoh-rumus {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: .87rem;
+      line-height: 1.6;
+    }
+    .contoh-rumus strong { color: var(--accent); }
+
+    /* ===== CONTOH SOAL ===== */
+    #contoh { background: var(--surface); }
+
+    .contoh-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .theme-dark .contoh-card {
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgba(0,0,0,.24);
+    }
+    .contoh-card .soal-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: .8rem; font-weight: 700;
+      color: var(--white);
+      background: var(--accent);
+      display: inline-block;
+      padding: 4px 14px; border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .contoh-card h4 { font-size: 1rem; margin-bottom: 14px; line-height: 1.6; }
+    .contoh-steps { list-style: none; counter-reset: step; }
+    .contoh-steps li {
+      counter-increment: step;
+      padding: 8px 12px 8px 44px;
+      position: relative;
+      font-size: .9rem; line-height: 1.7;
+      border-bottom: 1px dashed var(--secondary);
+    }
+    .contoh-steps li::before {
+      content: counter(step);
+      position: absolute; left: 10px;
+      width: 24px; height: 24px;
+      background: var(--primary); color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: .75rem; font-weight: 700;
+    }
+
+    /* ===== LATIHAN ===== */
+    #latihan { background: var(--surface-soft); }
+
+    .quiz-progress {
+      background: var(--secondary);
+      border-radius: 99px; height: 8px;
+      margin-bottom: 30px; overflow: hidden;
+    }
+    .quiz-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+      transition: width .5s ease;
+    }
+
+    .quiz-question {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: none;
+      color: var(--text);
+    }
+    .theme-dark .quiz-question {
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgba(0,0,0,.24);
+    }
+    .quiz-question.active { display: block; animation: fadeUp .5s ease both; }
+
+    .q-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .q-num {
+      background: var(--accent); color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: .8rem; font-weight: 700;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-text { font-size: .95rem; line-height: 1.65; font-weight: 600; color: var(--text-dark); }
+
+    .options { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .option-btn {
+      background: var(--bg);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Open Sans', sans-serif;
+      font-size: .9rem; color: var(--text);
+      transition: all .22s;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .theme-dark .option-btn {
+      background: var(--surface);
+      border-color: rgba(255,255,255,.08);
+      color: var(--text);
+    }
+    .theme-dark .option-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,.08);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--secondary);
+      transform: translateX(4px);
+    }
+    .option-btn .opt-label {
+      width: 26px; height: 26px;
+      border: 2px solid var(--primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: .78rem; font-weight: 700; color: var(--accent);
+      flex-shrink: 0;
+      transition: all .22s;
+    }
+    .option-btn.correct {
+      background: #e8f8f0; border-color: #52b788;
+      color: #1a5c38;
+    }
+    .option-btn.correct .opt-label { background: #52b788; border-color: #52b788; color: white; }
+    .option-btn.wrong {
+      background: #fde8e8; border-color: #e07070;
+      color: #7a1c1c;
+    }
+    .option-btn.wrong .opt-label { background: #e07070; border-color: #e07070; color: white; }
+
+    .explanation {
+      display: none;
+      background: var(--secondary);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin-top: 16px;
+      font-size: .87rem; line-height: 1.7;
+      animation: fadeUp .4s ease both;
+    }
+    .explanation.show { display: block; }
+    .explanation strong { color: var(--accent); }
+
+    /* quiz nav */
+    .quiz-nav {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .btn-quiz {
+      font-family: 'Poppins', sans-serif;
+      font-size: .88rem; font-weight: 600;
+      padding: 10px 24px; border-radius: 10px;
+      border: none; cursor: pointer;
+      transition: all .22s;
+    }
+    .btn-quiz:hover { transform: scale(1.04); }
+    .btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 4px 14px rgba(122,168,200,.4); }
+    .btn-secondary { background: var(--secondary); color: var(--accent); }
+
+    /* hasil quiz */
+    #hasil-quiz {
+      display: none;
+      background: linear-gradient(135deg, var(--secondary) 0%, #daeef9 100%);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: fadeUp .6s ease both;
+    }
+    #hasil-quiz h3 {
+      font-size: 1.4rem; margin-bottom: 24px; color: var(--text-dark);
+    }
+    .hasil-stats {
+      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px 28px;
+      min-width: 130px;
+      box-shadow: 0 4px 16px rgba(167,190,211,.2);
+    }
+    .stat-box .stat-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .stat-box .stat-val {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-box .stat-label { font-size: .8rem; color: var(--text); margin-top: 4px; }
+
+    .nilai-badge {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.4rem; font-weight: 800;
+      color: var(--accent);
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 36px;
+      box-shadow: 0 6px 24px rgba(167,190,211,.3);
+      margin-top: 12px;
+    }
+    .nilai-msg { font-size: .95rem; color: var(--text); margin-top: 14px; }
+
+    /* ===== MANFAAT ===== */
+    #tentang { background: var(--surface); }
+
+    .manfaat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+    .manfaat-item {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .25s;
+    }
+    .manfaat-item:hover { transform: translateY(-5px); }
+    .manfaat-item .micon { font-size: 2.2rem; margin-bottom: 10px; }
+    .manfaat-item p { font-size: .87rem; line-height: 1.5; font-weight: 500; }
+
+    /* kesimpulan */
+    .kesimpulan-box {
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--bg) 100%);
+      border-radius: var(--radius);
+      padding: 32px;
+      border-left: 5px solid var(--accent);
+    }
+    .kesimpulan-box p { line-height: 1.8; font-size: .97rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text-dark);
+      color: #cbd5e0;
+      padding: 42px 5%;
+      text-align: center;
+    }
+    footer .footer-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    footer p { font-size: .88rem; line-height: 1.7; max-width: 500px; margin: 0 auto 16px; }
+    footer .footer-copy {
+      font-size: .78rem; color: #718096;
+      border-top: 1px solid #2d3748;
+      padding-top: 18px; margin-top: 18px;
+    }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-12px) rotateZ(1deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.02); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: .3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 1; text-shadow: 0 0 0 rgba(255,255,255,0); }
+      50% { opacity: .95; text-shadow: 0 0 26px rgba(122,168,200,.32); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px) rotateZ(1deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 64px; left: 0; width: 100%;
+        background: var(--white);
+        padding: 16px 5% 24px;
+        box-shadow: 0 8px 24px rgba(167,190,211,.2);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hasil-stats { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body class="loading">
+<script>
+  const _savedTheme = localStorage.getItem('siteTheme');
+  if (_savedTheme === 'dark') document.body.classList.add('theme-dark');
+</script>
+<div id="pageLoader" class="page-loader">
+  <div class="loader-card">
+    <div class="loader-badge">⭕</div>
+    <div class="loader-ring"></div>
+    <div class="loader-dots">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="loader-title">E-Learning Fungsi Lingkaran</div>
+    <div class="loader-sub">Ardillia Putri Hartanto · XI SIJA 2 (03)</div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <span>⭕</span> E-Learning Matematika XI
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#beranda">Beranda</a></li>
+    <li><a href="#materi">Materi</a></li>
+    <li><a href="#rumus">Rumus</a></li>
+    <li><a href="#contoh">Contoh Soal</a></li>
+    <li><a href="#latihan">Latihan</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+  </ul>
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌗</button>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="beranda">
+  <div class="hero-inner">
+    <div class="hero-badge">📚 Matematika Kelas XI</div>
+    <h1 class="hero-title">
+      E-Learning<br>
+      <span class="highlight">Fungsi Lingkaran</span>
+    </h1>
+    <p class="hero-sub">
+      Pelajari materi fungsi lingkaran secara lengkap mulai dari pengertian, rumus, contoh soal, hingga latihan soal interaktif.
+    </p>
+    <a href="#materi" class="hero-btn">📘 Mulai Belajar</a>
+
+    <div class="hero-circle-wrap">
+      <svg class="hero-circle-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- axes -->
+        <line x1="16" y1="90" x2="164" y2="90" stroke="#A7BED3" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="90" y1="16" x2="90" y2="164" stroke="#A7BED3" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <!-- main circle -->
+        <circle cx="90" cy="90" r="58" fill="none" stroke="#7AA8C8" stroke-width="2.5"/>
+        <!-- radius line -->
+        <line x1="90" y1="90" x2="131" y2="49" stroke="#7AA8C8" stroke-width="2" stroke-dasharray="5 3"/>
+        <!-- center dot -->
+        <circle cx="90" cy="90" r="4" fill="#7AA8C8"/>
+        <!-- labels -->
+        <text x="96" y="86" font-family="Poppins,sans-serif" font-size="9" fill="#7AA8C8" font-weight="700">r</text>
+        <text x="88" y="100" font-family="Poppins,sans-serif" font-size="8" fill="#4A5568">(0,0)</text>
+        <!-- small arrow heads -->
+        <polygon points="164,87 158,84 158,90" fill="#A7BED3"/>
+        <polygon points="90,16 87,22 93,22" fill="#A7BED3"/>
+        <!-- axis labels -->
+        <text x="159" y="103" font-family="Poppins,sans-serif" font-size="9" fill="#A7BED3">x</text>
+        <text x="95" y="15" font-family="Poppins,sans-serif" font-size="9" fill="#A7BED3">y</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MATERI ===== -->
+<section id="materi">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Materi Utama</p>
+      <h2 class="section-title">Pengertian Fungsi Lingkaran</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="materi-grid">
+      <div class="card reveal">
+        <div class="card-icon">🔵</div>
+        <h3>Apa Itu Lingkaran?</h3>
+        <p>Lingkaran adalah himpunan titik-titik pada bidang datar yang memiliki jarak sama terhadap satu titik tertentu yang disebut pusat lingkaran.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📐</div>
+        <h3>Konteks Matematika XI</h3>
+        <p>Dalam matematika kelas XI, lingkaran dipelajari melalui persamaan lingkaran pada bidang koordinat kartesius untuk menentukan posisi dan bentuknya.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🎯</div>
+        <h3>Tujuan Pembelajaran</h3>
+        <p>Memahami hubungan antara titik pusat, jari-jari, dan bentuk persamaan lingkaran serta cara menggunakannya dalam penyelesaian masalah.</p>
+      </div>
+    </div>
+
+    <div class="materi-detail reveal" style="margin-top:48px;">
+      <h3>Unsur-Unsur Lingkaran</h3>
+      <ul class="unsur-list">
+        <li><strong>Titik Pusat</strong> → titik tengah lingkaran yang menjadi acuan semua titik pada lingkaran</li>
+        <li><strong>Jari-jari (r)</strong> → jarak dari titik pusat ke setiap titik pada lingkaran</li>
+        <li><strong>Diameter (d)</strong> → ruas garis yang melalui pusat, bernilai dua kali jari-jari (d = 2r)</li>
+        <li><strong>Busur</strong> → bagian garis lengkung yang terletak pada lingkaran</li>
+        <li><strong>Tali Busur</strong> → garis lurus yang menghubungkan dua titik pada lingkaran</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RUMUS ===== -->
+<section id="rumus">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Persamaan Matematika</p>
+      <h2 class="section-title">Rumus Fungsi Lingkaran</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="rumus-grid">
+      <!-- Rumus 1 -->
+      <div class="rumus-card reveal">
+        <h3>① Lingkaran Berpusat di (0, 0)</h3>
+        <div class="formula-box">
+          <div class="formula">x² + y² = r²</div>
+        </div>
+        <ul class="keterangan">
+          <li>x dan y = koordinat titik pada lingkaran</li>
+          <li>r = panjang jari-jari lingkaran</li>
+        </ul>
+        <div class="contoh-rumus">
+          <strong>Contoh:</strong> Jika jari-jari = 5 cm<br>
+          Maka: x² + y² = 5² = <strong>25</strong>
+        </div>
+      </div>
+
+      <!-- Rumus 2 -->
+      <div class="rumus-card reveal">
+        <h3>② Lingkaran Berpusat di (a, b)</h3>
+        <div class="formula-box">
+          <div class="formula">(x−a)² + (y−b)² = r²</div>
+        </div>
+        <ul class="keterangan">
+          <li>(a, b) = koordinat titik pusat lingkaran</li>
+          <li>r = panjang jari-jari lingkaran</li>
+        </ul>
+        <div class="contoh-rumus">
+          <strong>Contoh:</strong> Pusat (2, 3) dan r = 4<br>
+          Maka: (x−2)² + (y−3)² = <strong>16</strong>
+        </div>
+      </div>
+
+      <!-- Rumus 3 -->
+      <div class="rumus-card reveal">
+        <h3>③ Bentuk Umum Persamaan Lingkaran</h3>
+        <div class="formula-box">
+          <div class="formula" style="font-size:1.1rem;">x²+y²+Ax+By+C = 0</div>
+        </div>
+        <ul class="keterangan">
+          <li>A, B, C = koefisien konstanta</li>
+          <li>Pusat: (−A/2, −B/2)</li>
+          <li>r = √((A/2)² + (B/2)² − C)</li>
+        </ul>
+        <div class="contoh-rumus">
+          Digunakan untuk menentukan <strong>titik pusat</strong> dan <strong>jari-jari</strong> dari bentuk umum persamaan lingkaran.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTOH SOAL ===== -->
+<section id="contoh">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Penerapan Rumus</p>
+      <h2 class="section-title">Contoh Soal</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="contoh-card reveal">
+      <span class="soal-num">Soal 1</span>
+      <h4>Tentukan persamaan lingkaran yang berpusat di O(0,0) dan berjari-jari 6 cm!</h4>
+      <ol class="contoh-steps">
+        <li>Karena pusat di (0,0), gunakan rumus: <strong>x² + y² = r²</strong></li>
+        <li>Substitusi nilai r = 6: x² + y² = 6²</li>
+        <li>Hitung r²: 6² = 36</li>
+        <li>Jadi persamaannya: <strong>x² + y² = 36</strong> ✅</li>
+      </ol>
+    </div>
+
+    <div class="contoh-card reveal">
+      <span class="soal-num">Soal 2</span>
+      <h4>Tentukan persamaan lingkaran dengan pusat (4, −3) dan jari-jari 5 cm!</h4>
+      <ol class="contoh-steps">
+        <li>Pusat (a, b) = (4, −3), gunakan: <strong>(x−a)² + (y−b)² = r²</strong></li>
+        <li>Substitusi: (x−4)² + (y−(−3))² = 5²</li>
+        <li>Sederhanakan: (x−4)² + (y+3)² = 25</li>
+        <li>Jadi persamaannya: <strong>(x−4)² + (y+3)² = 25</strong> ✅</li>
+      </ol>
+    </div>
+
+    <div class="contoh-card reveal">
+      <span class="soal-num">Soal 3</span>
+      <h4>Tentukan titik pusat dan jari-jari dari persamaan: (x−3)² + (y+2)² = 49</h4>
+      <ol class="contoh-steps">
+        <li>Dari bentuk (x−a)² + (y−b)² = r², identifikasi nilai a dan b</li>
+        <li>a = 3, b = −2 → Titik pusat: <strong>(3, −2)</strong></li>
+        <li>r² = 49 → r = √49</li>
+        <li>Jadi jari-jarinya: <strong>r = 7 cm</strong> ✅</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LATIHAN SOAL ===== -->
+<section id="latihan">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Uji Pemahaman</p>
+      <h2 class="section-title">Latihan Soal Interaktif</h2>
+      <div class="section-divider"></div>
+      <p style="margin-bottom:24px; font-size:.93rem;">Kerjakan 10 soal pilihan ganda berikut. Pilih jawaban yang menurutmu benar, lalu lihat penjelasannya!</p>
+    </div>
+
+    <div class="quiz-progress reveal">
+      <div class="quiz-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Soal 1 -->
+    <div class="quiz-question active" id="q1">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-text">Lingkaran berjari-jari 8 cm dengan pusat (0,0) memiliki persamaan …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(1,'A','C')"><span class="opt-label">A</span> x² + y² = 8</button>
+        <button class="option-btn" onclick="pilih(1,'B','C')"><span class="opt-label">B</span> x² + y² = 16</button>
+        <button class="option-btn" onclick="pilih(1,'C','C')"><span class="opt-label">C</span> x² + y² = 64</button>
+        <button class="option-btn" onclick="pilih(1,'D','C')"><span class="opt-label">D</span> x² + y² = 32</button>
+      </div>
+      <div class="explanation" id="exp1">
+        <strong>✅ Jawaban: C</strong><br>
+        Pusat (0,0) → gunakan x² + y² = r². r = 8 → 8² = <strong>64</strong>. Jadi persamaannya x² + y² = 64.
+      </div>
+    </div>
+
+    <!-- Soal 2 -->
+    <div class="quiz-question" id="q2">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-text">Persamaan lingkaran dengan pusat (3,1) dan jari-jari 5 adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(2,'A','A')"><span class="opt-label">A</span> (x−3)² + (y−1)² = 25</button>
+        <button class="option-btn" onclick="pilih(2,'B','A')"><span class="opt-label">B</span> (x+3)² + (y+1)² = 25</button>
+        <button class="option-btn" onclick="pilih(2,'C','A')"><span class="opt-label">C</span> x² + y² = 25</button>
+        <button class="option-btn" onclick="pilih(2,'D','A')"><span class="opt-label">D</span> (x−1)² + (y−3)² = 25</button>
+      </div>
+      <div class="explanation" id="exp2">
+        <strong>✅ Jawaban: A</strong><br>
+        Gunakan rumus (x−a)²+(y−b)²=r². Substitusi pusat (3,1) dan r=5: (x−3)²+(y−1)²=<strong>25</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 3 -->
+    <div class="quiz-question" id="q3">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-text">Jika diameter lingkaran 18 cm, maka jari-jarinya adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(3,'A','B')"><span class="opt-label">A</span> 36 cm</button>
+        <button class="option-btn" onclick="pilih(3,'B','B')"><span class="opt-label">B</span> 9 cm</button>
+        <button class="option-btn" onclick="pilih(3,'C','B')"><span class="opt-label">C</span> 18 cm</button>
+        <button class="option-btn" onclick="pilih(3,'D','B')"><span class="opt-label">D</span> 6 cm</button>
+      </div>
+      <div class="explanation" id="exp3">
+        <strong>✅ Jawaban: B</strong><br>
+        Jari-jari adalah setengah diameter. r = 18 ÷ 2 = <strong>9 cm</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 4 -->
+    <div class="quiz-question" id="q4">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-text">Titik pusat lingkaran (x−2)² + (y−6)² = 49 adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(4,'A','B')"><span class="opt-label">A</span> (6, 2)</button>
+        <button class="option-btn" onclick="pilih(4,'B','B')"><span class="opt-label">B</span> (2, 6)</button>
+        <button class="option-btn" onclick="pilih(4,'C','B')"><span class="opt-label">C</span> (49, 49)</button>
+        <button class="option-btn" onclick="pilih(4,'D','B')"><span class="opt-label">D</span> (−2, −6)</button>
+      </div>
+      <div class="explanation" id="exp4">
+        <strong>✅ Jawaban: B</strong><br>
+        Dari (x−a)²+(y−b)², pusatnya adalah (a,b) = <strong>(2, 6)</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 5 -->
+    <div class="quiz-question" id="q5">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-text">Persamaan x² + y² = 81 memiliki jari-jari …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(5,'A','A')"><span class="opt-label">A</span> 9</button>
+        <button class="option-btn" onclick="pilih(5,'B','A')"><span class="opt-label">B</span> 18</button>
+        <button class="option-btn" onclick="pilih(5,'C','A')"><span class="opt-label">C</span> 81</button>
+        <button class="option-btn" onclick="pilih(5,'D','A')"><span class="opt-label">D</span> 40,5</button>
+      </div>
+      <div class="explanation" id="exp5">
+        <strong>✅ Jawaban: A</strong><br>
+        r² = 81 → r = √81 = <strong>9</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 6 -->
+    <div class="quiz-question" id="q6">
+      <div class="q-header">
+        <div class="q-num">6</div>
+        <div class="q-text">Pusat lingkaran (x−5)² + (y−4)² = 16 adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(6,'A','A')"><span class="opt-label">A</span> (5, 4)</button>
+        <button class="option-btn" onclick="pilih(6,'B','A')"><span class="opt-label">B</span> (4, 5)</button>
+        <button class="option-btn" onclick="pilih(6,'C','A')"><span class="opt-label">C</span> (16, 16)</button>
+        <button class="option-btn" onclick="pilih(6,'D','A')"><span class="opt-label">D</span> (−5, −4)</button>
+      </div>
+      <div class="explanation" id="exp6">
+        <strong>✅ Jawaban: A</strong><br>
+        Dari (x−a)²+(y−b)², pusat = (a,b) = <strong>(5, 4)</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 7 -->
+    <div class="quiz-question" id="q7">
+      <div class="q-header">
+        <div class="q-num">7</div>
+        <div class="q-text">Jika jari-jari lingkaran adalah 7 cm, maka persamaan lingkaran berpusat di (0,0) adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(7,'A','B')"><span class="opt-label">A</span> x² + y² = 14</button>
+        <button class="option-btn" onclick="pilih(7,'B','B')"><span class="opt-label">B</span> x² + y² = 49</button>
+        <button class="option-btn" onclick="pilih(7,'C','B')"><span class="opt-label">C</span> x² + y² = 7</button>
+        <button class="option-btn" onclick="pilih(7,'D','B')"><span class="opt-label">D</span> x² + y² = 21</button>
+      </div>
+      <div class="explanation" id="exp7">
+        <strong>✅ Jawaban: B</strong><br>
+        x² + y² = r² → 7² = <strong>49</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 8 -->
+    <div class="quiz-question" id="q8">
+      <div class="q-header">
+        <div class="q-num">8</div>
+        <div class="q-text">Persamaan lingkaran dengan pusat (1,2) dan jari-jari 6 adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(8,'A','A')"><span class="opt-label">A</span> (x−1)² + (y−2)² = 36</button>
+        <button class="option-btn" onclick="pilih(8,'B','A')"><span class="opt-label">B</span> (x+1)² + (y+2)² = 36</button>
+        <button class="option-btn" onclick="pilih(8,'C','A')"><span class="opt-label">C</span> x² + y² = 36</button>
+        <button class="option-btn" onclick="pilih(8,'D','A')"><span class="opt-label">D</span> (x−2)² + (y−1)² = 36</button>
+      </div>
+      <div class="explanation" id="exp8">
+        <strong>✅ Jawaban: A</strong><br>
+        Pusat (1,2) dan r=6. r²=36 → (x−1)²+(y−2)²=<strong>36</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 9 -->
+    <div class="quiz-question" id="q9">
+      <div class="q-header">
+        <div class="q-num">9</div>
+        <div class="q-text">Diameter suatu lingkaran 24 cm, maka jari-jari lingkaran adalah …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(9,'A','C')"><span class="opt-label">A</span> 48 cm</button>
+        <button class="option-btn" onclick="pilih(9,'B','C')"><span class="opt-label">B</span> 24 cm</button>
+        <button class="option-btn" onclick="pilih(9,'C','C')"><span class="opt-label">C</span> 12 cm</button>
+        <button class="option-btn" onclick="pilih(9,'D','C')"><span class="opt-label">D</span> 6 cm</button>
+      </div>
+      <div class="explanation" id="exp9">
+        <strong>✅ Jawaban: C</strong><br>
+        r = d ÷ 2 = 24 ÷ 2 = <strong>12 cm</strong>.
+      </div>
+    </div>
+
+    <!-- Soal 10 -->
+    <div class="quiz-question" id="q10">
+      <div class="q-header">
+        <div class="q-num">10</div>
+        <div class="q-text">Persamaan x² + y² = 100 memiliki jari-jari …</div>
+      </div>
+      <div class="options">
+        <button class="option-btn" onclick="pilih(10,'A','B')"><span class="opt-label">A</span> 5</button>
+        <button class="option-btn" onclick="pilih(10,'B','B')"><span class="opt-label">B</span> 10</button>
+        <button class="option-btn" onclick="pilih(10,'C','B')"><span class="opt-label">C</span> 20</button>
+        <button class="option-btn" onclick="pilih(10,'D','B')"><span class="opt-label">D</span> 50</button>
+      </div>
+      <div class="explanation" id="exp10">
+        <strong>✅ Jawaban: B</strong><br>
+        r² = 100 → r = √100 = <strong>10</strong>.
+      </div>
+    </div>
+
+    <!-- Navigasi Quiz -->
+    <div class="quiz-nav reveal" id="quizNav">
+      <button class="btn-quiz btn-secondary" id="btnPrev" onclick="navQuiz(-1)" style="display:none">← Sebelumnya</button>
+      <button class="btn-quiz btn-primary" id="btnNext" onclick="navQuiz(1)">Selanjutnya →</button>
+      <button class="btn-quiz btn-primary" id="btnHasil" onclick="lihatHasil()" style="display:none">📊 Lihat Hasil</button>
+    </div>
+
+    <!-- HASIL QUIZ -->
+    <div id="hasil-quiz">
+      <h3>📋 Hasil Pengerjaan Quiz</h3>
+      <div class="hasil-stats">
+        <div class="stat-box">
+          <div class="stat-icon">✅</div>
+          <div class="stat-val" id="jmlBenar">0</div>
+          <div class="stat-label">Jawaban Benar</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">❌</div>
+          <div class="stat-val" id="jmlSalah">0</div>
+          <div class="stat-label">Jawaban Salah</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">📊</div>
+          <div class="stat-val" id="akurasi">0%</div>
+          <div class="stat-label">Akurasi Nilai</div>
+        </div>
+      </div>
+      <div class="nilai-badge" id="nilaiBadge">Nilai: 0</div>
+      <p class="nilai-msg" id="nilaiMsg"></p>
+      <div style="margin-top:20px;">
+        <button class="btn-quiz btn-secondary" onclick="resetQuiz()">🔄 Ulangi Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TENTANG / MANFAAT ===== -->
+<section id="tentang">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Aplikasi Nyata</p>
+      <h2 class="section-title">Manfaat Fungsi Lingkaran dalam Kehidupan</h2>
+      <div class="section-divider"></div>
+      <p style="margin-bottom:32px; font-size:.95rem; max-width:620px;">Konsep lingkaran banyak diterapkan dalam kehidupan sehari-hari. Dengan memahami fungsi lingkaran, kita dapat menghitung ukuran, jarak, dan posisi suatu objek berbentuk lingkaran secara matematis.</p>
+    </div>
+
+    <div class="manfaat-grid">
+      <div class="manfaat-item reveal"><div class="micon">🚲</div><p>Roda kendaraan menggunakan prinsip lingkaran untuk bergerak mulus</p></div>
+      <div class="manfaat-item reveal"><div class="micon">🕒</div><p>Jam dinding berbentuk lingkaran dengan jarum bergerak melingkar</p></div>
+      <div class="manfaat-item reveal"><div class="micon">💿</div><p>CD/DVD menyimpan data pada piringan berbentuk lingkaran</p></div>
+      <div class="manfaat-item reveal"><div class="micon">🏟</div><p>Desain bangunan melingkar seperti stadion dan arena olahraga</p></div>
+      <div class="manfaat-item reveal"><div class="micon">🛰</div><p>Teknologi satelit bergerak dalam orbit berbentuk lingkaran/elips</p></div>
+    </div>
+
+    <div class="kesimpulan-box reveal" style="margin-top:48px;">
+      <button class="kesimpulan-toggle" aria-expanded="false" onclick="toggleKesimpulan()">
+        <span>📝 Kesimpulan</span>
+        <span class="toggle-icon">+</span>
+      </button>
+      <div class="kesimpulan-content" id="kesimpulanContent">
+        <p>
+          Fungsi lingkaran merupakan materi matematika kelas XI yang mempelajari hubungan antara titik pusat, jari-jari, dan persamaan lingkaran. Terdapat tiga bentuk persamaan yang perlu dikuasai: lingkaran berpusat di (0,0), lingkaran berpusat di (a,b), serta bentuk umum. Materi ini penting dipahami karena sering digunakan dalam penyelesaian masalah matematika dan penerapannya dalam kehidupan sehari-hari.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">⭕ E-Learning Matematika XI</div>
+  <p class="footer-author">dibuat oleh Ardillia Putri Hartanto · XI SIJA 02 (03)</p>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/ardilliyya?igsh=MXg3MnhweWhlOXU3bQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+    </a>
+    <a href="https://wa.me/qr/MDC72UX4MBG4B1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <img src="wa_icon-removebg-preview.png" alt="WhatsApp" />
+    </a>
+    <a href="https://www.tiktok.com/@ardlyya?_r=1&_t=ZS-96fWfUK5Qfa" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <img src="tiktok-icon-free-png-removebg-preview.png" alt="TikTok" />
+    </a>
+  </div>
+  <div class="footer-copy">
+    © 2025 E-Learning Matematika Kelas XI – Fungsi Lingkaran &nbsp;|&nbsp; Project Akhir ~XI SIJA 02~
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ----- NAVBAR SCROLL ----- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  // close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  const sectionLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        sectionLinks.forEach(a => a.classList.toggle('active', a === link));
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(section => sectionObserver.observe(section));
+
+  const themeToggle = document.getElementById('themeToggle');
+  const loader = document.getElementById('pageLoader');
+  const kesimpulanContent = document.getElementById('kesimpulanContent');
+  const kesimpulanButton = document.querySelector('.kesimpulan-toggle');
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.body.classList.add('theme-dark');
+      themeToggle.textContent = '🌙';
+    } else {
+      document.body.classList.remove('theme-dark');
+      themeToggle.textContent = '🌗';
+    }
+    localStorage.setItem('siteTheme', theme);
+  }
+
+  function toggleTheme() {
+    const nextTheme = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
+    applyTheme(nextTheme);
+  }
+
+  function toggleKesimpulan() {
+    const isOpen = kesimpulanContent.classList.toggle('open');
+    kesimpulanButton.setAttribute('aria-expanded', String(isOpen));
+    kesimpulanButton.querySelector('.toggle-icon').textContent = isOpen ? '−' : '+';
+  }
+
+  const savedTheme = localStorage.getItem('siteTheme');
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      document.body.classList.remove('loading');
+    }, 2200);
+  });
+
+  themeToggle.addEventListener('click', toggleTheme);
+
+  /* ----- REVEAL ON SCROLL ----- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ----- QUIZ LOGIC ----- */
+  const totalQ = 10;
+  let current = 1;
+  let benar = 0;
+  let salah = 0;
+  const jawaban = {}; // {1: 'A', 2: 'B', ...}
+
+  function pilih(nomorSoal, pilihan, kunci) {
+    if (jawaban[nomorSoal] !== undefined) return; // sudah dijawab
+    jawaban[nomorSoal] = pilihan;
+
+    const qEl = document.getElementById('q' + nomorSoal);
+    const btns = qEl.querySelectorAll('.option-btn');
+    btns.forEach(btn => {
+      btn.disabled = true;
+      const label = btn.querySelector('.opt-label').textContent.trim();
+      if (label === kunci) btn.classList.add('correct');
+      if (label === pilihan && pilihan !== kunci) btn.classList.add('wrong');
+    });
+
+    // show explanation
+    document.getElementById('exp' + nomorSoal).classList.add('show');
+
+    // hitung
+    if (pilihan === kunci) benar++;
+    else salah++;
+
+    // update progress
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const done = Object.keys(jawaban).length;
+    document.getElementById('progressBar').style.width = (done / totalQ * 100) + '%';
+  }
+
+  function navQuiz(dir) {
+    document.getElementById('q' + current).classList.remove('active');
+    current += dir;
+    document.getElementById('q' + current).classList.add('active');
+
+    document.getElementById('btnPrev').style.display = current > 1 ? 'inline-flex' : 'none';
+    if (current === totalQ) {
+      document.getElementById('btnNext').style.display = 'none';
+      document.getElementById('btnHasil').style.display = 'inline-flex';
+    } else {
+      document.getElementById('btnNext').style.display = 'inline-flex';
+      document.getElementById('btnHasil').style.display = 'none';
+    }
+  }
+
+  function lihatHasil() {
+    const hasil = document.getElementById('hasil-quiz');
+    hasil.style.display = 'block';
+    document.getElementById('jmlBenar').textContent = benar + '/10';
+    document.getElementById('jmlSalah').textContent = salah + '/10';
+    const pct = (benar / totalQ * 100).toFixed(0);
+    document.getElementById('akurasi').textContent = pct + '%';
+    document.getElementById('nilaiBadge').textContent = 'Nilai: ' + pct;
+
+    let msg = '';
+    if (benar === 10)       msg = '🎉 Sempurna! Kamu menguasai semua materi fungsi lingkaran!';
+    else if (benar >= 8)    msg = '👏 Bagus sekali! Kamu sudah sangat memahami materi ini.';
+    else if (benar >= 6)    msg = '😊 Cukup baik! Pelajari kembali soal yang salah ya.';
+    else if (benar >= 4)    msg = '📖 Terus semangat! Ulangi materi dan coba lagi.';
+    else                    msg = '💪 Jangan menyerah! Pelajari rumus-rumusnya dengan lebih teliti.';
+    document.getElementById('nilaiMsg').textContent = msg;
+
+    hasil.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    // reset state
+    benar = 0; salah = 0; current = 1;
+    Object.keys(jawaban).forEach(k => delete jawaban[k]);
+    document.getElementById('progressBar').style.width = '0%';
+
+    // reset semua soal
+    for (let i = 1; i <= totalQ; i++) {
+      const qEl = document.getElementById('q' + i);
+      qEl.classList.remove('active');
+      qEl.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('correct', 'wrong');
+      });
+      document.getElementById('exp' + i).classList.remove('show');
+    }
+    document.getElementById('q1').classList.add('active');
+    document.getElementById('btnPrev').style.display = 'none';
+    document.getElementById('btnNext').style.display = 'inline-flex';
+    document.getElementById('btnHasil').style.display = 'none';
+    document.getElementById('hasil-quiz').style.display = 'none';
+
+    document.getElementById('latihan').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
